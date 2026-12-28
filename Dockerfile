@@ -58,4 +58,4 @@ RUN rm -f /var/www/html/.env \
 ENV PORT=10000
 EXPOSE 10000
 
-CMD ["sh", "-c", "php artisan config:clear && php artisan view:clear && sed -i \"s/<VirtualHost \\*:.*>/<VirtualHost *:${PORT}>/g\" /etc/apache2/sites-available/000-default.conf && sed -i \"s/^Listen .*/Listen ${PORT}/g\" /etc/apache2/ports.conf && apache2-foreground"]
+CMD ["sh", "-c", "sed -i \"s/<VirtualHost \\*:.*>/<VirtualHost *:${PORT}>/g\" /etc/apache2/sites-available/000-default.conf && sed -i \"s/^Listen .*/Listen ${PORT}/g\" /etc/apache2/ports.conf && apache2-foreground"]

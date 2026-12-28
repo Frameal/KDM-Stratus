@@ -1,4 +1,5 @@
 <template>
+    <Head title="Home" />
     <div class="min-h-screen bg-[#1c1d21] text-gray-200 font-sans selection:bg-white selection:text-black">
         
         <div class="fixed top-0 w-full z-[60] bg-blue-950 border-b border-blue-500/40 text-center py-1.5 px-4 text-xs text-blue-100 tracking-wide">
@@ -244,6 +245,7 @@
 
 <script setup>
 import { ref, onMounted, reactive } from 'vue';
+import { Head } from '@inertiajs/vue3';
 
 const props = defineProps({
     canLogin: Boolean,

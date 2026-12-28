@@ -20,6 +20,11 @@
             <p class="mt-2 text-center text-sm text-gray-400 font-bold tracking-widest uppercase">
                 Secure Terminal Access
             </p>
+            <div class="mt-3 flex justify-center">
+                <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                    Portfolio Demo Only • Simulated Data
+                </span>
+            </div>
         </div>
 
         <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
@@ -99,6 +104,31 @@
                             Authenticate
                         </button>
                     </div>
+
+                    <div class="mt-6 pt-5 border-t border-gray-800">
+                        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest text-center mb-3">
+                            Quick Portfolio Demo Login
+                        </p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" @click="demoLogin('demo_gamer', 'demo1234')"
+                                class="py-2 px-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
+                                Customer
+                            </button>
+                            <button type="button" @click="demoLogin('valenzuela_admin', 'branch123')"
+                                class="py-2 px-2 rounded-lg bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+                                Manager
+                            </button>
+                            <button type="button" @click="demoLogin('narpim_admin', 'narpim123')"
+                                class="py-2 px-2 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/40 text-purple-300 text-xs font-bold transition">
+                                HQ Admin
+                            </button>
+                        </div>
+                        <p class="mt-2 text-[11px] text-gray-500 text-center leading-relaxed">
+                            Customer: <span class="text-gray-300">demo_gamer / demo1234</span><br>
+                            Manager: <span class="text-gray-300">valenzuela_admin / branch123</span><br>
+                            HQ: <span class="text-gray-300">narpim_admin / narpim123</span>
+                        </p>
+                    </div>
                 </form>
 
                 <div v-if="loginStep === 2" class="space-y-6 animate-fade-in">
@@ -108,6 +138,9 @@
                         </div>
                         <h3 class="text-lg font-bold text-white uppercase tracking-widest">Email Verification</h3>
                         <p class="text-sm text-gray-400 mt-2">We sent a 6-digit code to <span class="text-white font-bold">{{ masked_email }}</span>.</p>
+                        <p v-if="demo_otp" class="mt-3 text-xs font-bold text-amber-300 bg-amber-500/15 border border-amber-500/40 rounded-lg py-2 px-3">
+                            Demo Mode OTP Code: <span class="tracking-widest text-white">{{ demo_otp }}</span>
+                        </p>
                     </div>
 
                     <form @submit.prevent="submitMfa">
@@ -154,6 +187,7 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 const props = defineProps({
     requires_mfa: Boolean,
     masked_email: String,
+    demo_otp: String,
 });
 
 const loginStep = ref(props.requires_mfa ? 2 : 1);
@@ -211,6 +245,12 @@ const resetToStep1 = () => {
     mfaForm.reset();
     form.clearErrors();
     mfaForm.clearErrors();
+};
+
+const demoLogin = (u, p) => {
+    form.username = u;
+    form.password = p;
+    submitCredentials();
 };
 
 const submitCredentials = () => {

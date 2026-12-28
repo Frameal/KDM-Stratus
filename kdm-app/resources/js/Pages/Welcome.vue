@@ -1,7 +1,11 @@
 <template>
     <div class="min-h-screen bg-[#1c1d21] text-gray-200 font-sans selection:bg-white selection:text-black">
         
-        <nav class="fixed top-0 w-full z-50 bg-[#1c1d21] border-b border-gray-800 h-24">
+        <div class="fixed top-0 w-full z-[60] bg-blue-950 border-b border-blue-500/40 text-center py-1.5 px-4 text-xs text-blue-100 tracking-wide">
+            <span class="font-bold text-amber-400">PORTFOLIO DEMO ONLY</span> — Unofficial student showcase project with simulated data. Not affiliated with an official live payment portal.
+        </div>
+
+        <nav class="fixed top-7 w-full z-50 bg-[#1c1d21] border-b border-gray-800 h-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
                 <div class="flex justify-between items-center h-full">
                     <div class="flex-shrink-0 flex items-center gap-4">
@@ -27,7 +31,7 @@
             </div>
         </nav>
 
-        <div class="h-24"></div>
+        <div class="h-[124px]"></div>
 
         <section class="relative h-[70vh] w-full bg-black overflow-hidden animate-on-load">
             <div v-for="(banner, index) in banners" :key="index"

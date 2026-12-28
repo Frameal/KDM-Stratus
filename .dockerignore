@@ -1,0 +1,11 @@
+.git
+.gitignore
+node_modules
+kdm-app/node_modules
+kdm-app/vendor
+kdm-app/.env
+kdm-app/storage/logs/*
+kdm-app/storage/framework/sessions/*
+kdm-app/storage/framework/views/*
+kdm-app/storage/framework/cache/data/*
+*.sql
